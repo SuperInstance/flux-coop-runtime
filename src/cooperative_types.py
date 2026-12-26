@@ -5,6 +5,7 @@ Defines CooperativeTask, CooperativeResponse, and related types
 used by all cooperative runtime components.
 """
 
+import calendar
 import time
 import uuid
 from dataclasses import dataclass, field
@@ -63,7 +64,13 @@ class CooperativeTask:
 
     def is_expired(self) -> bool:
         """Check if this task has passed its expiration time."""
-        return time.time() > time.mktime(time.strptime(self.expires_at, "%Y-%m-%dT%H:%M:%SZ"))
+        # expires_at is a UTC wall-clock string (see __post_init__), so it has
+        # to be interpreted as UTC.  time.mktime reads a struct_time as local
+        # time, which shifted every expiry by the machine's UTC offset.
+        expires_at_epoch = calendar.timegm(
+            time.strptime(self.expires_at, "%Y-%m-%dT%H:%M:%SZ")
+        )
+        return time.time() > expires_at_epoch
 
     def to_json(self) -> Dict[str, Any]:
         """Convert to JSON-serializable dictionary."""

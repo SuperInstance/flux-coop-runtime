@@ -10,6 +10,20 @@ Shows how two agents can cooperate through the flux-coop-runtime:
 This demo uses mock transport (no actual git) to illustrate the flow.
 """
 
+import os
+import sys
+
+# The example lives in examples/ but imports the package from the repository
+# root, so the root has to be put on sys.path explicitly.
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import os
+import sys
+
+# The example lives in examples/ but imports the package from the repository
+# root, so the root has to be put on sys.path explicitly.
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from src.runtime import CooperativeRuntime, CooperativeRuntimeError
 from src.transport.git_transport import GitTransport
 from src.trust.scorer import TrustScorer
@@ -214,9 +228,9 @@ def run_all_demos():
     demo_timeout_with_fallback()
     demo_broadcast()
     demo_incoming_task_handling()
+    # Use the runtime from demo 6
     trust_runtime = demo_trust_tracking()
 
-    # Use the last runtime from demo 6
     from src.discovery.resolver import FLEET_REGISTRY
     final_runtime = CooperativeRuntime(trust_runtime.transport)
     final_runtime.trust = trust_runtime.trust
