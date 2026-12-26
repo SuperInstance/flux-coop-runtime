@@ -17,6 +17,13 @@ import sys
 # root, so the root has to be put on sys.path explicitly.
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+import os
+import sys
+
+# The example lives in examples/ but imports the package from the repository
+# root, so the root has to be put on sys.path explicitly.
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from src.runtime import CooperativeRuntime, CooperativeRuntimeError
 from src.transport.git_transport import GitTransport
 from src.trust.scorer import TrustScorer
@@ -205,8 +212,7 @@ def demo_trust_tracking():
     print(f"  Trust score: {score:.1%}")
     assert score == 0.7
     print("  ✓ Trust tracking working correctly")
-
-    return runtime, transport
+    return runtime
 
 
 def run_all_demos():
@@ -222,12 +228,12 @@ def run_all_demos():
     demo_timeout_with_fallback()
     demo_broadcast()
     demo_incoming_task_handling()
-    # Use the runtime and transport from demo 6
-    runtime, transport = demo_trust_tracking()
+    # Use the runtime from demo 6
+    trust_runtime = demo_trust_tracking()
 
     from src.discovery.resolver import FLEET_REGISTRY
-    final_runtime = CooperativeRuntime(transport)
-    final_runtime.trust = runtime.trust
+    final_runtime = CooperativeRuntime(trust_runtime.transport)
+    final_runtime.trust = trust_runtime.trust
 
     print("\n" + "="*60)
     print("ALL DEMOS PASSED — Cooperative Execution is Working!")

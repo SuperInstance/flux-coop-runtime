@@ -30,7 +30,7 @@ def test_demo_registers_the_demo_agents():
 
 
 def test_demo_trust_tracking_returns_its_runtime():
-    runtime, transport = end_to_end_demo.demo_trust_tracking()
+    runtime = end_to_end_demo.demo_trust_tracking()
     assert runtime is not None
-    assert transport is not None
+    assert runtime.transport is not None
     assert runtime.trust.get_score("AgentB") == 0.7
