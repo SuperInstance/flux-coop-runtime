@@ -6,14 +6,7 @@ raised NameError.  flake8 reported it as F821, but the script itself was never
 executed by CI.  Running it here keeps the example working.
 """
 
-import os
-import sys
-
-REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, REPO_ROOT)
-sys.path.insert(0, os.path.join(REPO_ROOT, "examples"))
-
-import end_to_end_demo  # noqa: E402
+import end_to_end_demo
 
 
 def test_run_all_demos_completes(capsys):

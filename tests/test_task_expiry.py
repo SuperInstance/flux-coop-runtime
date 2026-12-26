@@ -7,14 +7,11 @@ cannot pass by accident on a UTC runner.
 
 import calendar
 import os
-import sys
 import time
 
 import pytest
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
-from src.cooperative_types import CooperativeTask  # noqa: E402
+from src.cooperative_types import CooperativeTask
 
 
 @pytest.fixture(params=["UTC", "Etc/GMT+9", "Etc/GMT-9"])
