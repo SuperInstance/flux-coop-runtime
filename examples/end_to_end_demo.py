@@ -198,6 +198,7 @@ def demo_trust_tracking():
     print(f"  Trust score: {score:.1%}")
     assert score == 0.7
     print("  ✓ Trust tracking working correctly")
+    return runtime
 
 
 def run_all_demos():
@@ -213,12 +214,12 @@ def run_all_demos():
     demo_timeout_with_fallback()
     demo_broadcast()
     demo_incoming_task_handling()
-    demo_trust_tracking()
+    trust_runtime = demo_trust_tracking()
 
     # Use the last runtime from demo 6
     from src.discovery.resolver import FLEET_REGISTRY
-    final_runtime = CooperativeRuntime(transport)
-    final_runtime.trust = runtime.trust
+    final_runtime = CooperativeRuntime(trust_runtime.transport)
+    final_runtime.trust = trust_runtime.trust
 
     print("\n" + "="*60)
     print("ALL DEMOS PASSED — Cooperative Execution is Working!")
